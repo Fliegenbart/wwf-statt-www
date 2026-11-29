@@ -1,26 +1,31 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Building2, Heart, Users } from 'lucide-react';
+import { Handshake, ShieldCheck, Globe, Share2 } from 'lucide-react';
 
 const steps = [
   {
-    icon: Building2,
+    icon: Handshake,
     number: '01',
-    title: 'Unternehmen registrieren',
-    description: 'Unternehmen melden ihre Domain an und richten eine DNS-Weiterleitung von www zu wwf ein.',
+    title: 'Zusagen',
+    description: 'Ihr Unternehmen sagt dem WWF einen festen Beitrag zu.',
   },
   {
-    icon: Heart,
+    icon: ShieldCheck,
     number: '02',
-    title: 'Nutzer spenden einmalig',
-    description: 'Beim ersten Besuch leisten Nutzer einen kleinen Beitrag. Einmalig, transparent, wirkungsvoll.',
+    title: 'Freigeben',
+    description: 'Der WWF prüft Ihr Unternehmen und gibt die Adresse frei.',
   },
   {
-    icon: Users,
+    icon: Globe,
     number: '03',
-    title: 'Gemeinsam Gutes tun',
-    description: 'Die Browser-Erweiterung leitet automatisch weiter. Jeder Besuch unterstützt den WWF.',
+    title: 'Eintragen',
+    description: 'Ihre IT setzt einen DNS-Eintrag: wwf.ihrefirma.de zeigt auf die Aktionsseite.',
+  },
+  {
+    icon: Share2,
+    number: '04',
+    title: 'Teilen',
+    description: 'Sie verlinken Ihre wwf-Adresse in Posts, Newslettern und Signaturen.',
   },
 ];
 
@@ -31,42 +36,35 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="section-padding bg-white" ref={ref}>
       <div className="section-container">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-2xl mx-auto mb-20"
+          className="text-center max-w-2xl mx-auto mb-16 md:mb-20"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-[#1d1d1f] mb-5 tracking-tight">
             So funktioniert's
           </h2>
           <p className="text-lg text-[#6e6e73]">
-            Eine einfache Idee mit großer Wirkung.
+            Vier Schritte, davon nur einer technisch.
           </p>
         </motion.div>
 
-        {/* Steps Grid */}
-        <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {steps.map((step, index) => (
             <motion.div
-              key={index}
+              key={step.number}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1 * index, duration: 0.5 }}
               className="text-center"
             >
-              {/* Icon */}
               <div className="w-16 h-16 mx-auto mb-6 bg-[#f8faf8] rounded-2xl flex items-center justify-center">
                 <step.icon className="w-7 h-7 text-[#1a7f37]" />
               </div>
-
-              {/* Number */}
               <div className="text-sm font-medium text-[#1a7f37] mb-3">
                 {step.number}
               </div>
-
-              {/* Content */}
               <h3 className="text-xl font-semibold text-[#1d1d1f] mb-3">
                 {step.title}
               </h3>
@@ -76,6 +74,15 @@ export default function HowItWorks() {
             </motion.div>
           ))}
         </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ delay: 0.5, duration: 0.5 }}
+          className="mt-16 text-center text-[#1d1d1f] font-medium bg-[#f8faf8] rounded-2xl px-6 py-5 max-w-3xl mx-auto"
+        >
+          Ihre eigene Website bleibt unberührt. Keine App, keine Erweiterung, nichts zu installieren.
+        </motion.p>
       </div>
     </section>
   );

@@ -1,45 +1,31 @@
-import { Heart } from 'lucide-react';
+import { campaign } from '../config';
 
-const footerLinks = {
-  product: [
-    { label: 'So funktioniert\'s', href: '#how-it-works' },
-    { label: 'Für Unternehmen', href: '#for-companies' },
-    { label: 'Browser-Erweiterung', href: '#donate' },
-  ],
-  legal: [
-    { label: 'Impressum', href: '#' },
-    { label: 'Datenschutz', href: '#' },
-    { label: 'AGB', href: '#' },
-  ],
-};
+const pageLinks = [
+  { label: 'So funktioniert\'s', href: '#how-it-works' },
+  { label: 'Aktionswoche', href: '#aktionswoche' },
+  { label: 'Für Unternehmen', href: '#for-companies' },
+];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#f8faf8] border-t border-gray-200">
+    <footer id="kontakt" className="bg-white border-t border-gray-200">
       <div className="section-container py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-          {/* Brand */}
-          <div className="col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 bg-[#1a7f37] rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xs">WWF</span>
-              </div>
-              <span className="font-semibold text-[#1d1d1f] text-lg">
-                WWF-Web
-              </span>
+        <div className="grid md:grid-cols-3 gap-10 mb-12">
+          <div>
+            <div className="font-mono font-semibold text-[#1d1d1f] text-lg mb-4">
+              <span className="text-[#1a7f37]">wwf.</span> statt www.
             </div>
             <p className="text-[#6e6e73] text-sm max-w-xs">
-              Das Internet hilft dem Planeten. Eine Initiative zur Unterstützung
-              des World Wildlife Fund.
+              Eine Woche lang zeigen Unternehmen in ihrer Adresszeile, dass sie den
+              WWF (World Wide Fund For Nature) unterstützen.
             </p>
           </div>
 
-          {/* Product Links */}
           <div>
-            <h4 className="font-semibold text-[#1d1d1f] mb-4">Produkt</h4>
+            <h4 className="font-semibold text-[#1d1d1f] mb-4">Seite</h4>
             <ul className="space-y-3">
-              {footerLinks.product.map((link, index) => (
-                <li key={index}>
+              {pageLinks.map((link) => (
+                <li key={link.href}>
                   <a
                     href={link.href}
                     className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors text-sm"
@@ -51,29 +37,31 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal Links */}
           <div>
-            <h4 className="font-semibold text-[#1d1d1f] mb-4">Rechtliches</h4>
-            <ul className="space-y-3">
-              {footerLinks.legal.map((link, index) => (
-                <li key={index}>
-                  <a
-                    href={link.href}
-                    className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors text-sm"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h4 className="font-semibold text-[#1d1d1f] mb-4">Kontakt</h4>
+            <p className="text-[#6e6e73] text-sm">
+              {campaign.sender}, {campaign.senderCity}
+            </p>
+            {campaign.contactEmail ? (
+              <a
+                href={`mailto:${campaign.contactEmail}`}
+                className="text-[#1a7f37] text-sm font-medium hover:underline"
+              >
+                {campaign.contactEmail}
+              </a>
+            ) : (
+              <p className="text-[#6e6e73] text-sm">
+                Die Anmeldung öffnet, sobald die Aktion mit dem WWF vereinbart ist.
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-200">
-          <p className="text-[#6e6e73] text-sm text-center">
-            © 2024 WWF-Web. Made with{' '}
-            <Heart className="w-4 h-4 inline text-[#1a7f37]" /> for the planet.
+          <p className="text-[#6e6e73] text-sm text-center max-w-3xl mx-auto">
+            Konzeptentwurf von {campaign.sender}, Stand {campaign.status}. Diese Seite ist
+            keine Seite des WWF, die Aktion ist noch nicht vereinbart. Termine und
+            Bedingungen sind Vorschläge.
           </p>
         </div>
       </div>

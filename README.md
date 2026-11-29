@@ -1,16 +1,40 @@
-# React + Vite
+# wwf. statt www.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Kampagnenseite zum Konzept „wwf. statt www.“ von e23: Eine Woche lang stellen Unternehmen ihre Adresse von `www.firma.de` auf `wwf.firma.de` und unterstützen damit den WWF.
 
-Currently, two official plugins are available:
+**Status: Konzeptentwurf.** Die Aktion ist nicht mit dem WWF vereinbart. Die Seite ist per `noindex` von Suchmaschinen ausgenommen und trägt oben einen Konzept-Hinweis. Beides erst entfernen, wenn der WWF zugestimmt hat.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Mechanik
 
-## React Compiler
+1. **Zusagen:** Das Unternehmen sagt dem WWF einen festen Beitrag zu.
+2. **Freigeben:** Der WWF prüft das Unternehmen und gibt die Adresse frei.
+3. **Eintragen:** Die IT setzt einen DNS-Eintrag, `wwf.firma.de` zeigt auf die zentrale Aktionsplattform.
+4. **Teilen:** Das Unternehmen verlinkt die wwf-Adresse in Posts, Newslettern und Signaturen.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Es gibt keine Browser-Erweiterung und keine Spende durch Nutzer. Die Website des Unternehmens bleibt unberührt.
 
-## Expanding the ESLint configuration
+## Inhalte ändern
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Termine, Beispieladresse, Absender und Kontakt stehen in `src/config.js`.
+
+- `contactEmail` ist leer. Sobald eine Adresse eingetragen ist, zeigt der Fuß der Seite einen Mail-Link.
+- `platformTarget` ist ein Platzhalter für das Ziel des DNS-Eintrags.
+- Freigegebene Adressen kommen in `approvedAddresses` in `src/components/Addresses.jsx`. Die Liste ist bewusst leer.
+
+## Vor einem Livegang offen
+
+- Zustimmung des WWF, Beitragshöhe und Freigabekriterien
+- Termin der Aktionswoche (Vorschlag: 15.–20. März 2027)
+- Impressum und Datenschutzerklärung
+- Kontaktadresse und Anmeldeweg
+
+## Entwicklung
+
+```bash
+npm install
+npm run dev      # lokal starten
+npm run build    # nach dist/ bauen
+npm run lint
+```
+
+React 19, Vite, Tailwind CSS 4, Framer Motion.

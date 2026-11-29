@@ -1,10 +1,9 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import HowItWorks from './components/HowItWorks'
+import ActionWeek from './components/ActionWeek'
 import ForCompanies from './components/ForCompanies'
-import ForUsers from './components/ForUsers'
-import ParticipatingCompanies from './components/ParticipatingCompanies'
-import ImpactCounter from './components/ImpactCounter'
+import Addresses from './components/Addresses'
 import Footer from './components/Footer'
 
 function App() {
@@ -14,10 +13,9 @@ function App() {
       <main>
         <Hero />
         <HowItWorks />
+        <ActionWeek />
         <ForCompanies />
-        <ForUsers />
-        <ParticipatingCompanies />
-        <ImpactCounter />
+        <Addresses />
       </main>
       <Footer />
     </div>

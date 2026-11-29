@@ -1,26 +1,36 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Copy, Check } from 'lucide-react';
+import { campaign } from '../config';
 
-const dnsExample = `wwf    CNAME    www.example.de.`;
+const dnsExample = `wwf    CNAME    ${campaign.platformTarget}`;
+
+const conditions = [
+  'Fester Beitrag direkt an den WWF',
+  'Prüfung und Freigabe durch den WWF',
+  'Ein DNS-Eintrag, kein Eingriff in Ihre Website',
+  'Befristet auf die Aktionswoche',
+];
 
 export default function ForCompanies() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [copied, setCopied] = useState(false);
 
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(dnsExample);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(dnsExample);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Zwischenablage nicht verfügbar: Eintrag lässt sich weiter von Hand markieren.
+    }
   };
 
   return (
-    <section id="for-companies" className="section-padding bg-[#f8faf8]" ref={ref}>
+    <section id="for-companies" className="section-padding bg-white" ref={ref}>
       <div className="section-container">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -31,18 +41,13 @@ export default function ForCompanies() {
             </h2>
 
             <p className="text-lg text-[#6e6e73] mb-8 leading-relaxed">
-              Zeigen Sie Ihren Kunden, dass Nachhaltigkeit Teil Ihrer Unternehmenskultur ist.
-              Mit einer einfachen DNS-Konfiguration werden Sie Teil der WWF-Web Initiative.
+              Die wwf-Adresse bekommt nur, wer dem WWF einen festen Beitrag zusagt
+              und vom WWF freigegeben wird. Der WWF entscheidet, wer dabei ist.
             </p>
 
-            <ul className="space-y-4 mb-10">
-              {[
-                'Kostenlose Teilnahme',
-                'Einfache DNS-Konfiguration',
-                'Sichtbares Umweltengagement',
-                'Teil einer wachsenden Bewegung',
-              ].map((item, index) => (
-                <li key={index} className="flex items-center gap-3 text-[#1d1d1f]">
+            <ul className="space-y-4 mb-8">
+              {conditions.map((item) => (
+                <li key={item} className="flex items-center gap-3 text-[#1d1d1f]">
                   <div className="w-5 h-5 rounded-full bg-[#1a7f37] flex items-center justify-center flex-shrink-0">
                     <Check className="w-3 h-3 text-white" />
                   </div>
@@ -51,19 +56,21 @@ export default function ForCompanies() {
               ))}
             </ul>
 
-            <a href="#contact" className="btn-primary">
-              Unternehmen anmelden
+            <p className="text-sm text-[#6e6e73] mb-10">
+              Die Höhe des Beitrags und die Kriterien für die Freigabe legt der WWF fest.
+            </p>
+
+            <a href="#kontakt" className="btn-primary">
+              Interesse anmelden
             </a>
           </motion.div>
 
-          {/* Right Content - Code Example */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <div className="bg-[#1d1d1f] rounded-2xl overflow-hidden">
-              {/* Code Window Header */}
               <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
@@ -89,8 +96,7 @@ export default function ForCompanies() {
                 </button>
               </div>
 
-              {/* Code Content */}
-              <div className="p-6">
+              <div className="p-6 overflow-x-auto">
                 <pre className="font-mono text-sm text-white/90">
                   <code>{dnsExample}</code>
                 </pre>
@@ -98,8 +104,8 @@ export default function ForCompanies() {
             </div>
 
             <p className="mt-6 text-sm text-[#6e6e73]">
-              Fügen Sie diesen CNAME-Eintrag zu Ihrer DNS-Konfiguration hinzu.
-              Änderungen werden innerhalb von 24-48 Stunden aktiv.
+              Beispiel. Die wwf-Adresse zeigt auf die zentrale Aktionsplattform, dort
+              liegen Seite und Zertifikat. Die Zieladresse erhalten Sie mit der Freigabe.
             </p>
           </motion.div>
         </div>
