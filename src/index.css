@@ -36,6 +36,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Die feste Navigation samt Konzept-Hinweis ist auf dem Handy höher als
+       der obere Abstand der Abschnitte. Ohne Versatz landen Sprungziele
+       mit ihrer Überschrift hinter der Navigation. */
+    scroll-padding-top: 3rem;
   }
 
   body {
