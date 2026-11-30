@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { campaign } from '../config';
 
 export default function Hero() {
   const [urlText, setUrlText] = useState('www');
@@ -13,82 +14,79 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-[#f8faf8]">
-      <div className="section-container relative z-10 text-center py-32">
+    <section className="relative min-h-screen flex items-center bg-ink text-paper">
+      <div className="section-container w-full pt-36 pb-24 md:pt-40">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto"
         >
-          {/* URL Bar Animation - Clean, minimal */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
-            className="inline-flex items-center gap-3 bg-white rounded-2xl px-6 py-4 mb-12 shadow-sm border border-gray-100"
-          >
-            <div className="flex gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-            </div>
-            <div className="flex items-center gap-1 font-mono text-gray-600 text-sm sm:text-base">
-              <span className="text-gray-400">https://</span>
+          {/* Adresszeile: ein Buchstabe wechselt */}
+          <div className="inline-flex items-center gap-3 bg-ink-card border border-ink-line rounded-xl px-4 sm:px-5 py-3 mb-10">
+            <span className="hidden sm:flex gap-1.5" aria-hidden="true">
+              <span className="w-2 h-2 rounded-full bg-soft/50" />
+              <span className="w-2 h-2 rounded-full bg-soft/50" />
+              <span className="w-2 h-2 rounded-full bg-soft/50" />
+            </span>
+            <span className="font-mono text-sm sm:text-base text-soft">
+              https://
               <motion.span
                 key={urlText}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className={`font-semibold ${urlText === 'wwf' ? 'text-[#1a7f37]' : 'text-gray-800'}`}
+                className={`inline-block font-bold ${urlText === 'wwf' ? 'text-signal' : 'text-paper'}`}
               >
                 {urlText}
               </motion.span>
-              <span className="text-gray-400">.example.de</span>
-            </div>
-          </motion.div>
+              .{campaign.exampleDomain}
+            </span>
+          </div>
 
-          {/* Main Headline - Apple-style typography */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-semibold text-[#1d1d1f] mb-6 leading-[1.1] tracking-tight">
-            Was wäre, wenn das Internet
-            <br />
-            <span className="text-[#1a7f37]">dem Planeten hilft?</span>
+          <p className="label text-signal mb-6">Earth Hour {campaign.year} · Fundraising</p>
+
+          <div className="flex flex-col lg:flex-row lg:items-end gap-6 lg:gap-16">
+            <p
+              className="font-sans font-bold leading-[0.8] tracking-tighter text-[clamp(7rem,27vw,17rem)]"
+              aria-hidden="true"
+            >
+              ww<span className="text-signal">f</span>.
+            </p>
+            <div className="lg:pb-6">
+              <p className="font-heading font-bold text-signal text-4xl sm:text-5xl leading-none">
+                {campaign.weekShort}
+              </p>
+              <p className="label text-soft mt-3">Aktionswoche · Vorschlag</p>
+            </div>
+          </div>
+
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl mt-10">
+            Ein Buchstabe für die Erde.
           </h1>
 
-          {/* Subtitle - Clean, readable */}
-          <p className="text-xl md:text-2xl text-[#6e6e73] mb-12 max-w-2xl mx-auto font-normal leading-relaxed">
-            Eine kleine Änderung in der Adresszeile.
-            <br />
-            Ein großer Schritt für den Planeten.
+          <p className="text-lg md:text-2xl text-soft mt-6 max-w-3xl leading-relaxed">
+            Zur Earth Hour schalten Städte ihre Wahrzeichen dunkel. Unternehmen verwandeln
+            ihre digitale Adresse in eine Spendensammelstelle.{' '}
+            <span className="text-paper font-semibold">Aus www. wird wwf.</span>
           </p>
 
-          {/* CTA Buttons - Apple style */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <a href="#donate" className="btn-primary text-lg gap-2">
-              Jetzt mitmachen
+          <div className="flex flex-col sm:flex-row gap-4 mt-10">
+            <a href="#kontakt" className="btn-primary text-lg">
+              Als Unternehmen mitmachen
             </a>
-            <a href="#how-it-works" className="btn-secondary text-lg">
-              Mehr erfahren
+            <a href="#mechanik" className="btn-secondary text-lg">
+              So funktioniert's
             </a>
-          </motion.div>
+          </div>
         </motion.div>
 
-        {/* Scroll Indicator - Subtle */}
-        <motion.a
-          href="#how-it-works"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-          aria-label="Scroll down"
+        <a
+          href="#potenzial"
+          className="hidden md:block absolute bottom-8 left-1/2 -translate-x-1/2 text-soft hover:text-paper transition-colors"
+          aria-label="Nach unten"
         >
           <ArrowDown className="w-6 h-6" />
-        </motion.a>
+        </a>
       </div>
     </section>
   );

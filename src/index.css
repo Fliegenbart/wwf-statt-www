@@ -1,122 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=PT+Sans+Narrow:wght@700&display=swap');
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
 
 @theme {
-  /* WWF-Authentic Colors - Natural Forest Palette */
-  --color-primary: #1a7f37;
-  --color-primary-dark: #15652c;
-  --color-primary-light: #2d9344;
-  --color-secondary: #000000;
-  --color-surface: #f8faf8;
-  --color-surface-warm: #f5f7f2;
-  --color-text-primary: #1a1a1a;
-  --color-text-muted: #6b7280;
-  --color-border: #e5e7eb;
+  /* Palette des Pitch-Decks: dunkles Grün, Papier, Signalgrün */
+  --color-ink: #0D1812;
+  --color-ink-card: #17271E;
+  --color-ink-line: #2A3F34;
+  --color-ink-track: #304339;
+  --color-paper: #F3F1E7;
+  --color-paper-card: #FBFAF4;
+  --color-paper-line: #DDDACB;
+  --color-signal: #3EE887;
+  --color-deep: #1A6B43;
+  --color-mint: #DCE9DD;
+  --color-soft: #A9BDB1;   /* gedämpfter Text auf dunklem Grund */
+  --color-mute: #56655C;   /* gedämpfter Text auf Papier */
 
-  /* Fonts */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-heading: 'Poppins', 'Inter', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', monospace;
-
-  /* Apple-like subtle animations */
-  --animate-fade-in: fadeIn 0.4s ease-out;
-  --animate-slide-up: slideUp 0.4s ease-out;
-}
-
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@keyframes slideUp {
-  0% { opacity: 0; transform: translateY(12px); }
-  100% { opacity: 1; transform: translateY(0); }
+  --font-heading: 'PT Sans Narrow', 'Arial Narrow', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Die feste Navigation samt Konzept-Hinweis ist auf dem Handy höher als
+       der obere Abstand der Abschnitte. Ohne Versatz landen Sprungziele
+       mit ihrer Überschrift hinter der Navigation. */
+    scroll-padding-top: 3rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    color: var(--color-text-primary);
-    background-color: white;
+    color: var(--color-ink);
+    background-color: var(--color-ink);
     font-family: var(--font-sans);
     margin: 0;
-    line-height: 1.7;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    line-height: 1.08;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Apple-style primary button */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--color-primary);
-    color: white;
-    font-weight: 500;
-    font-size: 1rem;
-    padding: 0.875rem 2rem;
-    border-radius: 980px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary:hover {
-    background-color: var(--color-primary-dark);
-    transform: scale(1.02);
-  }
-
-  /* Apple-style secondary button */
+  .btn-primary,
   .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: transparent;
-    color: var(--color-primary);
-    font-weight: 500;
+    gap: 0.5rem;
+    font-weight: 600;
     font-size: 1rem;
-    padding: 0.875rem 2rem;
-    border-radius: 980px;
-    border: 1.5px solid var(--color-primary);
+    padding: 0.875rem 1.75rem;
+    border-radius: 0.625rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: filter 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-primary {
+    background-color: var(--color-signal);
+    color: var(--color-ink);
+    border: 2px solid var(--color-signal);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.07);
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: inherit;
+    border: 2px solid currentColor;
   }
 
   .btn-secondary:hover {
-    background-color: var(--color-primary);
-    color: white;
-  }
-
-  /* Dark button variant */
-  .btn-dark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--color-secondary);
-    color: white;
-    font-weight: 500;
-    font-size: 1rem;
-    padding: 0.875rem 2rem;
-    border-radius: 980px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .btn-dark:hover {
-    background-color: #333;
-    transform: scale(1.02);
+    background-color: var(--color-paper);
+    border-color: var(--color-paper);
+    color: var(--color-ink);
   }
 
   .section-container {
@@ -141,7 +117,6 @@
     }
   }
 
-  /* Generous Apple-like section spacing */
   .section-padding {
     padding-top: 5rem;
     padding-bottom: 5rem;
@@ -154,48 +129,12 @@
     }
   }
 
-  @media (min-width: 1024px) {
-    .section-padding {
-      padding-top: 10rem;
-      padding-bottom: 10rem;
-    }
+  /* Kleine Zeile in Schreibmaschinenschrift: Abschnittsadresse, Etiketten */
+  .label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
-
-  /* Minimal card style */
-  .card {
-    background-color: white;
-    border-radius: 1.25rem;
-    padding: 2rem;
-    border: 1px solid var(--color-border);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  @media (min-width: 768px) {
-    .card {
-      padding: 2.5rem;
-    }
-  }
-
-  .card:hover {
-    border-color: #d1d5db;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 0.05);
-  }
-}
-
-/* Minimal scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background-color: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #d1d5db;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #9ca3af;
 }
