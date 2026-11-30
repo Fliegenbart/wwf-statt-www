@@ -1,69 +1,51 @@
 import { campaign } from '../config';
 
 const pageLinks = [
-  { label: 'So funktioniert\'s', href: '#how-it-works' },
-  { label: 'Aktionswoche', href: '#aktionswoche' },
-  { label: 'Für Unternehmen', href: '#for-companies' },
+  { label: 'So funktioniert\'s', href: '#mechanik' },
+  { label: 'Aktionsseite', href: '#aktionsseite' },
+  { label: 'Verdoppeln', href: '#verdoppeln' },
+  { label: 'Technik', href: '#technik' },
+  { label: 'Vertrauen', href: '#vertrauen' },
+  { label: 'Pilot', href: '#pilot' },
 ];
 
 export default function Footer() {
   return (
-    <footer id="kontakt" className="bg-white border-t border-gray-200">
-      <div className="section-container py-16">
-        <div className="grid md:grid-cols-3 gap-10 mb-12">
+    <footer className="bg-ink text-paper">
+      <div className="section-container py-14">
+        <div className="grid md:grid-cols-[1.2fr_1fr] gap-10">
           <div>
-            <div className="font-mono font-semibold text-[#1d1d1f] text-lg mb-4">
-              <span className="text-[#1a7f37]">wwf.</span> statt www.
-            </div>
-            <p className="text-[#6e6e73] text-sm max-w-xs">
-              Eine Woche lang zeigen Unternehmen in ihrer Adresszeile, dass sie den
-              WWF (World Wide Fund For Nature) unterstützen.
+            <p className="font-mono font-bold text-lg">
+              <span className="text-signal">wwf.</span> statt www.
+            </p>
+            <p className="text-soft text-sm max-w-sm mt-4">
+              Ein Fundraising-Konzept zur Earth Hour {campaign.year}: Unternehmen machen
+              ihre Adresse zum Einstieg in eine Spendenaktion für den WWF (World Wide Fund
+              For Nature).
             </p>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-[#1d1d1f] mb-4">Seite</h4>
-            <ul className="space-y-3">
+          <nav aria-label="Abschnitte">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
               {pageLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-[#6e6e73] hover:text-[#1d1d1f] transition-colors text-sm"
+                    className="text-soft hover:text-paper transition-colors text-sm"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-[#1d1d1f] mb-4">Kontakt</h4>
-            <p className="text-[#6e6e73] text-sm">
-              {campaign.sender}, {campaign.senderCity}
-            </p>
-            {campaign.contactEmail ? (
-              <a
-                href={`mailto:${campaign.contactEmail}`}
-                className="text-[#1a7f37] text-sm font-medium hover:underline"
-              >
-                {campaign.contactEmail}
-              </a>
-            ) : (
-              <p className="text-[#6e6e73] text-sm">
-                Die Anmeldung öffnet, sobald die Aktion mit dem WWF vereinbart ist.
-              </p>
-            )}
-          </div>
+          </nav>
         </div>
 
-        <div className="pt-8 border-t border-gray-200">
-          <p className="text-[#6e6e73] text-sm text-center max-w-3xl mx-auto">
-            Konzeptentwurf von {campaign.sender}, Stand {campaign.status}. Diese Seite ist
-            keine Seite des WWF, die Aktion ist noch nicht vereinbart. Termine und
-            Bedingungen sind Vorschläge.
-          </p>
-        </div>
+        <p className="text-soft text-sm mt-12 pt-8 border-t border-ink-line max-w-4xl">
+          Konzeptentwurf von {campaign.sender}, Stand {campaign.status}. Diese Seite ist
+          keine Seite des WWF; es gibt keine WWF-Freigabe und keine bestätigte Teilnahme.
+          Alle Kampagnenmotive, Termine und Spendenbeträge sind Vorschläge oder Beispiele.
+        </p>
       </div>
     </footer>
   );
